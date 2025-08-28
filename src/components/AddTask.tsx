@@ -5,20 +5,24 @@ import type { Dispatch } from "react"
 
 export default function AddTask({}) {
     
-    const [taskName, setTaskName] = useState('')
-    let id = useRef(0)
+    const [TaskContent, setTaskContent] = useState('')
+    let id = useRef(1)
 
     const taskDispatch: Dispatch<Action> = useContext(TaskDispatchContext)
     const onAddTask = () => {
+        if(TaskContent.trim() === '') {
+            return
+        }
         taskDispatch({
             type: 'add',
             id: id.current++,
-            content: taskName
+            content: TaskContent
         })
+        setTaskContent('')
     }
     return(
-        <div>
-            <input type="text" placeholder="请输入任务名称" value={taskName} onChange={(e) => setTaskName(e.target.value)}/>
+        <div className="add-task">
+            <input type="text" placeholder="请输入任务名称" value={TaskContent} onChange={(e) => setTaskContent(e.target.value)}/>
             <button onClick={onAddTask}>添加任务</button>
         </div>
     )
